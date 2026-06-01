@@ -1,0 +1,578 @@
+/* ==========================================================================
+   1. GLOBÁLNE RESETOVANIE A ARCHITEKTÚRA
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+    --primary-green: #0b6623;
+    --primary-white: #ffffff;
+    --pure-red: #e30613;
+    --dark-red: #b80000;
+    --bg-light: #f4f6f4;
+    --text-dark: #222522;
+    --text-muted: #555e55;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+    --border-color: #dcdfdc;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Skrytie prvkov len pre čítačky (Prístupnosť) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ==========================================================================
+   2. HLAVIČKA A NAVIGAČNÝ PANEL
+   ========================================================================== */
+.site-header {
+    background-color: var(--primary-green);
+    border-bottom: 5px solid var(--pure-red);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand .brand-text h1 {
+    color: var(--primary-white);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.brand .brand-text p {
+    color: #e0f2e5;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.main-navigation .nav-list {
+    display: flex;
+    list-style: none;
+}
+
+.main-navigation .nav-link {
+    color: var(--primary-white);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 4px;
+    margin-left: 8px;
+    transition: all 0.25s ease-in-out;
+}
+
+.main-navigation .nav-link:hover, 
+.main-navigation .nav-link.active {
+    background-color: var(--pure-red);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   3. HERO BANNER
+   ========================================================================== */
+.hero-banner {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(11, 102, 35, 0.85) 30%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 2;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-card {
+    max-width: 600px;
+    color: var(--primary-white);
+}
+
+.hero-card h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.hero-card p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #f0fdf4;
+}
+
+.hero-actions .btn {
+    margin-right: 15px;
+}
+
+/* Tlačidlá */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.1s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--pure-red);
+    color: var(--primary-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-red);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-white);
+    border: 2px solid var(--primary-white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-white);
+    color: var(--primary-green);
+}
+
+/* ==========================================================================
+   4. HLAVNÝ OBSAH (LAYOUT A KOMPONENTY)
+   ========================================================================== */
+.main-content {
+    padding: 50px 0;
+}
+
+.content-grid-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+.component-title {
+    font-size: 28px;
+    color: var(--primary-green);
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.component-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background-color: var(--pure-red);
+}
+
+/* Karty článkov */
+.articles-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.article-card {
+    background-color: var(--primary-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+}
+
+.article-img, .article-body-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.article-body {
+    padding: 25px;
+}
+
+.article-meta {
+    margin-bottom: 12px;
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.article-category {
+    background-color: #e8f5e9;
+    color: var(--primary-green);
+    padding: 2px 10px;
+    font-weight: 700;
+    border-radius: 4px;
+}
+
+.article-body h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.article-body p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.read-more {
+    color: var(--pure-red);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Bočné widgety */
+.sidebar-widgets {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.widget-box {
+    background-color: var(--primary-white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--shadow-light);
+    border-top: 4px solid var(--primary-green);
+}
+
+.widget-title {
+    font-size: 18px;
+    color: var(--primary-green);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.official-links-list {
+    list-style: none;
+}
+
+.official-links-list li {
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.official-item {
+    text-decoration: none;
+    display: block;
+}
+
+.item-date {
+    display: block;
+    font-size: 12px;
+    color: var(--pure-red);
+    font-weight: 700;
+}
+
+.item-text {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.item-text:hover {
+    color: var(--primary-green);
+}
+
+.btn-widget-more {
+    display: block;
+    text-align: center;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    padding: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-widget-more:hover {
+    background-color: var(--primary-green);
+    color: var(--primary-white);
+}
+
+/* Karta starostu */
+.mayor-card {
+    text-align: center;
+}
+
+.mayor-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 3px solid var(--primary-green);
+}
+
+.mayor-quote {
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+/* ==========================================================================
+   5. PODSTRÁNKY SPECIFICKÉ PRVKY (O NÁS & KONTAKT)
+   ========================================================================== */
+.page-content-card {
+    background-color: var(--primary-white);
+    padding: 45px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px var(--shadow-light);
+}
+
+.page-heading-block {
+    margin-bottom: 40px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-top: -20px;
+}
+
+.content-split-layout, .contact-layout-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+}
+
+.text-block p {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+.embedded-page-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 20px 0;
+}
+
+blockquote {
+    border-left: 5px solid var(--pure-red);
+    padding: 15px 20px;
+    background-color: var(--bg-light);
+    font-style: italic;
+    margin: 30px 0;
+}
+
+/* Tabuľky dát */
+.data-table, .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: var(--primary-green);
+    color: var(--primary-white);
+}
+
+.symbol-box {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+/* Formuláre a mapy */
+.pro-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group textarea {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: 2px solid var(--primary-green);
+}
+
+.btn-submit {
+    align-self: flex-start;
+}
+
+.static-map-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   6. PÄTIČKA SÚSTAVY
+   ========================================================================== */
+.site-footer {
+    background-color: #1b1e1b;
+    color: #ced4ce;
+    padding: 60px 0 0 0;
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-column h3 {
+    color: var(--primary-white);
+    margin-bottom: 20px;
+    font-size: 18px;
+    border-left: 3px solid var(--pure-red);
+    padding-left: 10px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #a3aba3;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--primary-white);
+}
+
+.footer-bottom {
+    background-color: #111311;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    border-top: 1px solid #272b27;
+}
+
+/* ==========================================================================
+   7. PLNE RESPONDENTNÝ DESIGN (MOBILNÉ ZARIADENIA)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .content-grid-layout, .content-split-layout, .contact-layout-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-banner {
+        height: auto;
+        padding: 60px 0;
+    }
+    .hero-card h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-wrapper {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .main-navigation .nav-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .main-navigation .nav-link {
+        margin-left: 0;
+        display: block;
+    }
+    .page-content-card {
+        padding: 20px;
+    }
+}
